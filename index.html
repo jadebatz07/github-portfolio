@@ -25,6 +25,23 @@ a{color:inherit}
 .band{padding-block:clamp(36px,5vw,72px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
 .wrap{max-width:1240px;margin:0 auto}
 .fig{position:relative}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+@keyframes up{from{opacity:0;translate:0 22px}to{opacity:1;translate:none}}
+@keyframes grow{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+@keyframes pop{0%{transform:scale(.6);opacity:0}70%{transform:scale(1.06);opacity:1}100%{transform:scale(1)}}
+.hero .avatar{animation:pop .7s cubic-bezier(.2,.8,.2,1) both}
+.hero h1{animation:up .7s .1s cubic-bezier(.2,.8,.2,1) both}
+.hero .role{animation:up .7s .22s cubic-bezier(.2,.8,.2,1) both}
+.hero .cta{animation:up .7s .34s cubic-bezier(.2,.8,.2,1) both}
+.hero .meta>div{animation:up .7s cubic-bezier(.2,.8,.2,1) both}
+.hero .meta>div:nth-child(1){animation-delay:.42s}.hero .meta>div:nth-child(2){animation-delay:.52s}.hero .meta>div:nth-child(3){animation-delay:.62s}
+.chart.intro .mass{animation:grow 1.6s .4s cubic-bezier(.65,0,.35,1) both}
+.chart.intro .lbl{animation:fade .6s both}
+.btn{transition:background .2s,border-color .2s,color .2s,transform .2s}
+.btn:hover{transform:translateY(-2px)}
+@supports (animation-timeline:view()){
+.rv{animation:up linear both;animation-timeline:view();animation-range:entry 0% entry 40%}
+}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
@@ -73,13 +90,13 @@ a{color:inherit}
   <div class="hgrid">
     <div>
       <div class="id"><img class="avatar" src="jade.jpg" alt="Portrait of Jade Batino" width="235" height="250"><h1>Jade Batino</h1></div>
-      <p class="role">Senior web developer building and customizing <b>e-commerce storefronts</b>, from Shopify themes to WordPress sites.</p>
-      <div class="cta"><a class="btn p" href="#contact">Work with me</a><a class="btn" href="https://www.linkedin.com/in/jade-batino-a23aa912a/">LinkedIn</a></div>
+      <p class="role">Senior Customization Engineer building <b>bespoke UI/UX customizations</b> for enterprise e-commerce brands on the Yotpo platform.</p>
+      <div class="cta"><a class="btn p" href="Jade_Batino_CV.pdf" download target="_blank" rel="noopener">Download CV</a><a class="btn" href="#contact">Work with me</a></div>
     </div>
     <div class="meta">
-      <div><strong>9 yrs</strong>building for the web</div>
-      <div><strong>7 yrs</strong>at Yotpo</div>
-      <div><strong>Cebu</strong>Philippines</div>
+      <div><strong>7 yrs</strong>on the Yotpo platform</div>
+      <div><strong>15+</strong>WordPress sites launched</div>
+      <div><strong>35%</strong>faster page loads delivered</div>
     </div>
   </div>
   <div class="fig chart" id="chart" role="img" aria-label="Career progression from Web Developer at Proweaver in 2017 to Senior Customization Engineer at Yotpo in 2025"></div>
@@ -93,36 +110,54 @@ a{color:inherit}
 @media(max-width:820px){.agrid{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section class="band about" id="about"><div class="wrap agrid">
-  <h2>Storefronts that look right and work on every screen</h2>
+  <h2>Turning client requirements into fast, reliable storefront code</h2>
   <div>
-    <p>I'm a front-end developer from Cebu with nine years of hands-on web work. I started at Proweaver building client websites, then joined Yotpo in 2019 and grew from junior to senior front-end developer.</p>
-    <p>Today I'm a Senior Customization Engineer at Yotpo. I tailor Yotpo's e-commerce marketing tools to merchants' online stores, mostly on Shopify, so they fit each brand's design and work smoothly.</p>
-    <p>I'm also available for WordPress builds, virtual assistance and data-entry work.</p>
+    <p>I'm a solution-oriented engineer from Cebu who has worked in web development since 2017. I started at Proweaver building custom WordPress sites, then joined ALFA Business Outsourcing (TasksEveryday) in 2019 to work on the Yotpo platform, moving up from junior to senior engineer.</p>
+    <p>Today I lead the design, development and deployment of complex UI/UX customizations for Yotpo's enterprise clients. I work directly with client technical teams to scope requirements, run QA for code quality, browser support and performance, and mentor the junior developers on my team.</p>
+    <p>I've been recognized as a consistent top performer and am known as the person who can bridge what a client wants with what engineering can deliver.</p>
   </div>
 </div></section>
 
 <style>
-.xp{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:24px 64px}
-.list{list-style:none;margin:0;padding:0;border-top:2px solid var(--ink)}
-.list li{display:grid;grid-template-columns:9.5em minmax(0,1fr);gap:4px 24px;padding:20px 0;border-bottom:1px solid var(--rule)}
-.when{font-size:14px;color:var(--mute);white-space:nowrap;padding-top:4px}
-.co{color:var(--acc);font-weight:600;margin:2px 0 6px}
-.list p{margin:0;color:var(--mute);max-width:60ch}
-.now{display:inline-block;font-size:13px;font-weight:600;background:var(--soft);color:var(--acc);border-radius:999px;padding:2px 10px;margin-left:8px;vertical-align:3px}
-.edu{margin-top:40px}
-.edu h3{margin-bottom:8px}
+.xp{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:32px 72px;align-items:start}
+.side{display:grid;gap:36px}
+@media(min-width:821px){.side{position:sticky;top:96px}}
+.intro{color:var(--mute);margin:14px 0 0;max-width:34ch}
+.edu h3{font-size:18px;margin-bottom:10px}
+.school{list-style:none;margin:0;padding:0;border-top:2px solid var(--ink)}
+.school li{padding:12px 0;border-bottom:1px solid var(--rule)}
+.school b{display:block;font-weight:600}
+.school span{font-size:14px;color:var(--mute)}
+.firm{border-top:2px solid var(--ink);padding-top:18px}
+.firm+.firm{margin-top:56px}
+.fhead{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 16px;margin-bottom:8px}
+.fhead h3{font-size:26px;font-weight:800}
+.fhead span{font-size:14px;color:var(--mute);white-space:nowrap}
+.fsub{color:var(--acc);font-weight:600;font-size:15px;margin:0 0 8px}
+.roles{list-style:none;margin:0;padding:0}
+.roles>li{position:relative;padding:22px 0 22px 28px;border-left:2px solid var(--rule);margin-left:6px}
+.roles>li:last-child{border-left-color:transparent}
+.roles>li::before{content:"";position:absolute;left:-8px;top:28px;width:14px;height:14px;border-radius:50%;background:var(--bg);border:3px solid var(--rule)}
+.roles>li.cur::before{border-color:var(--acc);background:var(--acc)}
+.rt{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:2px 16px}
+.rt h4{margin:0;font-size:18px;font-weight:600;line-height:1.3}
+.when{font-size:14px;color:var(--mute);white-space:nowrap}
+.now{display:inline-block;font-size:12px;font-weight:600;background:var(--soft);color:var(--acc);border-radius:999px;padding:2px 10px;margin-left:8px;vertical-align:2px}
+.pts{margin:12px 0 0;padding-left:1.1em;color:var(--mute);max-width:64ch}
+.pts li{margin:0 0 8px;padding-left:2px;line-height:1.55}
+.pts li::marker{color:var(--acc)}
+.pts li.more{display:none}
+.open .pts li.more{display:list-item}
+.tog{margin-top:4px;background:none;border:0;padding:8px 0;min-height:44px;font:600 14px "Instrument Sans",sans-serif;color:var(--ink);cursor:pointer;text-decoration:underline;text-decoration-color:var(--acc);text-underline-offset:4px}
+.tog:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 @media(max-width:820px){.xp{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:520px){.list li{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section class="band" id="work"><div class="wrap xp">
-  <div><h2>Experience</h2><p style="color:var(--mute);margin-top:14px;max-width:34ch">Six roles across two companies, from client websites to enterprise e-commerce.</p></div>
-  <div>
-    <ol class="list" id="jobs"></ol>
-    <div class="edu">
-      <h3>Education</h3>
-      <ol class="list" id="school"></ol>
-    </div>
+  <div class="side">
+    <div><h2>Experience</h2><p class="intro">Nine years in web development: custom WordPress sites at Proweaver, then seven years leading customizations on the Yotpo platform.</p></div>
+    <div class="edu"><h3>Education</h3><ol class="school" id="school"></ol></div>
   </div>
+  <div id="jobs"></div>
 </div></section>
 
 <style>
@@ -133,6 +168,25 @@ a{color:inherit}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 .chip{font-size:14px;font-weight:500;border:1.5px solid var(--ink);border-radius:999px;padding:5px 12px}
 .chip.e{background:var(--ink);color:var(--bg)}
+.chip{transition:transform .2s,background .2s,color .2s,border-color .2s}
+.chip:hover{transform:translateY(-2px);border-color:var(--acc)}
+.group{transition:transform .3s,box-shadow .3s}
+.group:hover{transform:translateY(-4px);box-shadow:0 14px 30px -18px color-mix(in srgb,var(--ink) 45%,transparent)}
+.group.ai{grid-column:1/-1;position:relative;overflow:hidden;background:#140d0a;color:#f6efe9;border:0;padding:clamp(24px,3.5vw,40px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:24px clamp(24px,4vw,56px);align-items:center;isolation:isolate}
+.group.ai::before{content:"";position:absolute;z-index:-1;width:520px;height:520px;right:-160px;top:-260px;border-radius:50%;background:radial-gradient(closest-side,rgba(255,74,28,.55),rgba(255,74,28,0))}
+.group.ai::after{content:"";position:absolute;z-index:-1;width:360px;height:360px;left:-140px;bottom:-220px;border-radius:50%;background:radial-gradient(closest-side,rgba(255,170,120,.18),rgba(255,170,120,0))}
+.aihead{display:grid;gap:18px;align-content:start}
+.aihead h3{margin:0;display:flex;align-items:center;gap:12px;font-size:26px;font-weight:800}
+.aihead h3 svg{width:30px;height:30px;flex:none}
+.stat{margin:0;display:grid;gap:4px;padding-left:16px;border-left:3px solid var(--acc)}
+.stat strong{font:800 clamp(56px,7vw,80px)/.9 "Sofia Sans Condensed",sans-serif;color:var(--acc);letter-spacing:-.02em}
+.stat span{font-size:15px;color:#d9cdc5;max-width:24ch;line-height:1.4}
+.aibody{display:grid;gap:16px}
+.aibody p{margin:0;color:#d9cdc5;max-width:52ch}
+.group.ai .chip{border-color:rgba(246,239,233,.35);color:#f6efe9;background:rgba(255,255,255,.04);padding:7px 14px}
+.group.ai .chip:hover{border-color:var(--acc);background:var(--acc);color:#fff}
+.group.ai:hover{transform:none;box-shadow:none}
+@media(max-width:820px){.group.ai{grid-template-columns:minmax(0,1fr)}}
 .note{font-size:13px;color:var(--mute);margin:16px 0 0}
 </style>
 <section class="band skills" id="skills"><div class="wrap">
@@ -159,41 +213,75 @@ a{color:inherit}
 .contact p{font-size:19px;max-width:52ch;margin:18px 0 28px;opacity:.85}
 .contact .btn{border-color:var(--bg);color:var(--bg)}
 .contact .btn.p{background:var(--acc);border-color:var(--acc);color:#fff}
+.reach{list-style:none;margin:0 0 28px;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:12px 32px;border-top:1px solid color-mix(in srgb,var(--bg) 25%,transparent);padding-top:18px}
+.reach span{display:block;font-size:13px;opacity:.65}
+.reach li{font-size:18px;font-weight:500;overflow-wrap:anywhere}
+.reach a{text-decoration-color:var(--acc);text-underline-offset:4px}
 .foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;margin-top:56px;padding-top:18px;border-top:1px solid color-mix(in srgb,var(--bg) 25%,transparent);font-size:14px;opacity:.75}
 </style>
 <section class="band contact" id="contact"><div class="wrap">
   <h2>Let's build your next storefront</h2>
-  <p>Open to front-end, Shopify and WordPress projects, plus VA and data-entry work. The quickest way to reach me is a message on LinkedIn.</p>
-  <div class="cta"><a class="btn p" href="https://www.linkedin.com/in/jade-batino-a23aa912a/">Message me on LinkedIn</a></div>
-  <div class="foot"><span>Jade Batino · Cebu, Philippines</span><span>linkedin.com/in/jade-batino-a23aa912a</span></div>
+  <p>Open to front-end, Shopify and WordPress projects, plus VA and data-entry work. Email me or send a message on LinkedIn.</p>
+  <ul class="reach">
+    <li><span>Email</span><a href="mailto:jadebatz07@gmail.com">jadebatz07@gmail.com</a></li>
+    <li><span>Location</span>Carcar City, Cebu, Philippines</li>
+  </ul>
+  <div class="cta"><a class="btn p" href="Jade_Batino_CV.pdf" download target="_blank" rel="noopener">Download CV</a><a class="btn" href="mailto:jadebatz07@gmail.com">Email me</a><a class="btn" href="https://www.linkedin.com/in/jade-batino-a23aa912a/">LinkedIn</a></div>
+  <div class="foot"><span>Jade Almer G. Batino · Cebu, Philippines</span><span>linkedin.com/in/jade-batino-a23aa912a</span></div>
 </div></section>
 
 <script>
 {
-const jobs=[
- {t:"Sr. Customization Engineer",c:"Yotpo",w:"Mar 2025 – Present",now:1,d:"Customizes Yotpo's e-commerce marketing tools for merchants' storefronts so they match each brand's design and behave as expected."},
- {t:"Senior Frontend Web Developer",c:"Yotpo",w:"Jul 2021 – 2025",d:"Led front-end builds and customizations for e-commerce merchants, mainly on Shopify."},
- {t:"Part-time Web Developer",c:"Proweaver · Freelance",w:"Aug 2020 – Sep 2021",d:"Built and maintained client websites part-time alongside my role at Yotpo."},
- {t:"Mid-level Frontend Web Developer",c:"Yotpo · Full-time, on-site",w:"Jul 2020 – 2021",d:"Built and styled storefront features with HTML, CSS and JavaScript."},
- {t:"Junior Frontend Web Developer",c:"Yotpo · Metro Cebu",w:"Mar 2019 – 2020",d:"Joined Yotpo's front-end team, implementing storefront customizations."},
- {t:"Web Developer",c:"Proweaver",w:"Nov 2017 – Mar 2019",d:"Built client websites with PHP, HTML, CSS, jQuery and Bootstrap."}
+const firms=[
+ {n:"ALFA Business Outsourcing",sub:"TasksEveryday · Yotpo platform · Metro Cebu",w:"Mar 2019 – Present",r:[
+  {t:"Sr. Customization Engineer",w:"Mar 2025 – Present",now:1,b:[
+   "Lead the design, development and deployment of complex, bespoke UI/UX customizations for enterprise clients on the Yotpo platform.",
+   "Work directly with client technical teams to scope requirements and turn business logic into scalable technical workflows.",
+   "Run strict QA on every deliverable: code quality, cross-browser compatibility and performance.",
+   "Mentor junior developers, unblock hard tickets and introduce best practices that speed up sprints."]},
+  {t:"Senior Frontend Web Developer / Senior QA Developer",w:"Jul 2021 – Mar 2025",b:[
+   "Led front-end feature development and improved site performance across primary accounts.",
+   "Mentored junior developers and set code-quality standards for the team.",
+   "Set up and ran QA processes for code quality, browser support and performance."]},
+  {t:"Mid-level Frontend Web Developer",w:"Jul 2020 – Jul 2021",b:[
+   "Built responsive web components and handled complex storefront integrations.",
+   "Worked with cross-functional teams to deliver sprint goals ahead of schedule."]},
+  {t:"Junior Frontend Web Developer",w:"Mar 2019 – Jul 2020",b:[
+   "Built and maintained pixel-perfect web widgets that worked across browsers.",
+   "Fixed front-end bugs and helped with daily code deployments."]}
+ ]},
+ {n:"Proweaver Inc.",sub:"Custom WordPress websites",w:"Nov 2017 – Jun 2021",r:[
+  {t:"Web Developer (Part-time)",w:"Aug 2020 – Jun 2021"},
+  {t:"Web Developer",w:"Nov 2017 – Mar 2019",b:[
+   "Built and launched 15+ custom, fully responsive WordPress websites using PHP, JavaScript and custom themes.",
+   "Reworked site architecture to cut page load times by 35%, improving mobile UX and Core Web Vitals.",
+   "Built custom plugins and blocks from scratch for unique client needs.",
+   "Recognized as a consistent top performer, delivering ahead of schedule with zero post-launch downtime."]}
+ ]}
 ];
 const school=[
- {t:"Bachelor's degree, Information Technology",c:"University of Cebu",w:"2014 – 2017"},
+ {t:"Bachelor of Science in Information Technology",c:"University of Cebu",w:"2014 – 2017"},
  {t:"Information Technology",c:"University of San Carlos",w:"2013 – 2014"}
 ];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const row=j=>`<li><div class="when">${esc(j.w)}</div><div><h3>${esc(j.t)}${j.now?'<span class="now">Current</span>':''}</h3><div class="co">${esc(j.c)}</div>${j.d?`<p>${esc(j.d)}</p>`:''}</div></li>`;
-document.getElementById('jobs').innerHTML=jobs.map(row).join('');
-document.getElementById('school').innerHTML=school.map(row).join('');
+const SHOW=2;
+const role=r=>{const b=r.b||[],extra=b.length-SHOW;return `<li class="${r.now?'cur':''}"><div class="rt"><h4>${esc(r.t)}${r.now?'<span class="now">Current</span>':''}</h4><span class="when">${esc(r.w)}</span></div>${b.length?`<ul class="pts">${b.map((x,i)=>`<li${i>=SHOW?' class="more"':''}>${esc(x)}</li>`).join('')}</ul>`:''}${extra>0?`<button class="tog" type="button" aria-expanded="false">Show ${extra} more</button>`:''}</li>`;};
+document.getElementById('jobs').innerHTML=firms.map(f=>`<article class="firm"><div class="fhead"><h3>${esc(f.n)}</h3><span>${esc(f.w)}</span></div><p class="fsub">${esc(f.sub)}</p><ol class="roles">${f.r.map(role).join('')}</ol></article>`).join('');
+document.getElementById('school').innerHTML=school.map(s=>`<li><b>${esc(s.t)}</b><span>${esc(s.c)} · ${esc(s.w)}</span></li>`).join('');
+document.getElementById('jobs').addEventListener('click',e=>{const t=e.target.closest('.tog');if(!t)return;const li=t.closest('li');const open=li.classList.toggle('open');t.setAttribute('aria-expanded',open);const n=li.querySelectorAll('.pts li.more').length;t.textContent=open?'Show less':`Show ${n} more`;});
 
 const sk=[
- {h:"E-commerce",i:[["Shopify",1],["Storefront customization"],["Yotpo platform"]]},
- {h:"Front-end",i:[["Front-end Development",1],["HTML5",1],["CSS",1],["HTML"],["jQuery"],["Bootstrap"],["Front-end Coding"]]},
- {h:"Back-end and CMS",i:[["WordPress"],["PHP"],["phpMyAdmin"]]},
- {h:"Support",i:[["Virtual assistance"],["Data entry"]]}
+ {h:"Front-end",i:[["Front-end Development",1],["JavaScript"],["HTML5",1],["CSS",1],["jQuery"],["Responsive Web Design"],["Bootstrap"],["JSON"]]},
+ {h:"E-commerce and CMS",i:[["Shopify",1],["Yotpo platform"],["WordPress"],["Custom plugins and blocks"],["PHP"],["MySQL"],["phpMyAdmin"]]},
+ {h:"Quality and teamwork",i:[["QA and testing"],["Cross-browser compatibility"],["Performance and Core Web Vitals"],["Code review"],["Mentoring"],["Client collaboration"]]},
+ {h:"Tools",i:[["Git"],["Figma"],["Adobe tools"],["Microsoft Office"],["Data entry"],["Virtual assistance"]]},
+ {h:"AI and Claude",ai:1,stat:["30%","faster request implementation since bringing AI into my workflow"],p:"I use Claude to write and debug code, speed up client customizations, and keep incoming work on track with scheduled tasks and reminders.",i:[["Claude"],["AI-assisted coding"],["AI-assisted customizations"],["Scheduled tasks and reminders"],["Workflow automation"]]}
 ];
-document.getElementById('sk').innerHTML=sk.map(g=>`<div class="group"><h3>${esc(g.h)}</h3><div class="chips">${g.i.map(([n,e])=>`<span class="chip${e?' e':''}">${esc(n)}</span>`).join('')}</div></div>`).join('');
+const chipsHTML=g=>`<div class="chips">${g.i.map(([n,e])=>`<span class="chip${e?' e':''}">${esc(n)}</span>`).join('')}</div>`;
+const spark='<svg viewBox="0 0 30 30" aria-hidden="true"><path d="M15 2c1 7 6 12 13 13-7 1-12 6-13 13-1-7-6-12-13-13 7-1 12-6 13-13z" fill="var(--acc)"/></svg>';
+document.getElementById('sk').innerHTML=sk.map(g=>g.ai
+ ?`<div class="group ai"><div class="aihead"><h3>${spark}${esc(g.h)}</h3><p class="stat"><strong>${esc(g.stat[0])}</strong><span>${esc(g.stat[1])}</span></p></div><div class="aibody"><p>${esc(g.p)}</p>${chipsHTML(g)}</div></div>`
+ :`<div class="group"><h3>${esc(g.h)}</h3>${chipsHTML(g)}</div>`).join('');
 
 const ic={
  shop:'<path d="M8 16h28l-3 20H11z" fill="var(--acc)"/><path d="M15 16v-3a7 7 0 0 1 14 0v3" fill="none" stroke="var(--ink)" stroke-width="3"/>',
@@ -202,10 +290,10 @@ const ic={
  va:'<rect x="6" y="6" width="32" height="32" rx="4" fill="var(--acc)"/><path d="M13 16h18M13 22h18M13 28h11" stroke="#fff" stroke-width="3" stroke-linecap="round"/>'
 };
 const sv=[
- {i:"shop",h:"Shopify customization",p:"Theme tweaks, app and widget styling, and on-brand storefront changes."},
- {i:"code",h:"Front-end builds",p:"Responsive pages in HTML, CSS and JavaScript that hold up on any device."},
- {i:"wp",h:"WordPress sites",p:"New sites, theme updates and ongoing maintenance for small businesses."},
- {i:"va",h:"VA and data entry",p:"Careful, reliable admin support, content updates and data work."}
+ {i:"shop",h:"Storefront customization",p:"Bespoke UI/UX for Shopify and Yotpo: widgets, reviews and loyalty features made to match your brand."},
+ {i:"code",h:"Front-end builds",p:"Responsive, fast components in JavaScript, HTML and CSS, tested across browsers."},
+ {i:"wp",h:"WordPress sites",p:"Custom themes, plugins and blocks, from concept to launch, built to load quickly."},
+ {i:"va",h:"QA and support",p:"Code reviews, cross-browser QA and performance checks, plus VA and data-entry help."}
 ];
 document.getElementById('sv').innerHTML=sv.map(s=>`<div><svg viewBox="0 0 44 44" aria-hidden="true">${ic[s.i]}</svg><h3>${esc(s.h)}</h3><p>${esc(s.p)}</p></div>`).join('');
 
@@ -216,7 +304,7 @@ const steps=[
  {s:2021.5,l:4,t:"Senior Frontend",c:"Yotpo",y:"2021"},
  {s:2025.17,l:5,t:"Sr. Customization Engineer",c:"Yotpo",y:"2025"}
 ];
-const x0=2017.5,x1=2027.2,side={s:2020.6,e:2021.7};
+const x0=2017.5,x1=2027.2,side={s:2020.6,e:2021.45};
 const box=document.getElementById('chart');
 const draw=()=>{
  const W=box.clientWidth,H=box.clientHeight;if(!W||!H)return;
@@ -224,7 +312,7 @@ const draw=()=>{
  let d=`M${X(steps[0].s)},${H-bot}`;
  steps.forEach((p,i)=>{d+=` L${X(p.s)},${Y(p.l)}`;const n=steps[i+1];d+=` L${n?X(n.s):W},${Y(p.l)}`;});
  d+=` L${W},${H-bot} Z`;
- let g=`<path d="${d}" fill="var(--acc)"/>`;
+ let g=`<path class="mass" d="${d}" fill="var(--acc)"/>`;
  steps.forEach((p,i)=>{
   const x=X(p.s),y=Y(p.l),n=steps[i+1],w=(n?X(n.s):W)-x;
   g+=`<line x1="${x}" y1="${y}" x2="${x}" y2="${H-bot}" stroke="var(--bg)" stroke-opacity=".35"/>`;
@@ -232,8 +320,8 @@ const draw=()=>{
   const show=!small||i===0||i===steps.length-1||i===3;
   if(show){
    const est=p.t.length*(small?7:8.2),fit=x+2+est<W-12,tx=fit?x+2:W-12,a=fit?'start':'end',ty=y-(small?30:34);
-   g+=`<text x="${tx}" y="${ty}" text-anchor="${a}" font-size="${small?13:15}" font-weight="600" fill="var(--ink)">${p.t}</text>`;
-   g+=`<text x="${tx}" y="${ty+18}" text-anchor="${a}" font-size="13" fill="var(--mute)">${p.c}</text>`;
+   g+=`<text class="lbl" style="animation-delay:${.6+i*.28}s" x="${tx}" y="${ty}" text-anchor="${a}" font-size="${small?13:15}" font-weight="600" fill="var(--ink)">${p.t}</text>`;
+   g+=`<text class="lbl" style="animation-delay:${.6+i*.28}s" x="${tx}" y="${ty+18}" text-anchor="${a}" font-size="13" fill="var(--mute)">${p.c}</text>`;
   }
  });
  const sx=X(side.s),ex=X(side.e),sy=Y(1)+8;
@@ -243,6 +331,7 @@ const draw=()=>{
  g+=`<circle cx="${nx}" cy="${Y(5)}" r="6" fill="var(--ink)"><animate attributeName="r" values="6;9;6" dur="2.4s" repeatCount="indefinite"/></circle>`;
  box.innerHTML=`<svg viewBox="0 0 ${W} ${H}" style="paint-order:stroke">${g}</svg>`;
 };
+box.classList.add('intro');setTimeout(()=>box.classList.remove('intro'),3400);
 const ro=new ResizeObserver(draw);ro.observe(box);
 
 const navLinks=[...document.querySelectorAll('.links a')];
@@ -259,6 +348,18 @@ window.addEventListener('scroll',()=>{if(!ticking){ticking=true;requestAnimation
 window.addEventListener('resize',spy);
 navLinks.forEach(a=>a.addEventListener('click',()=>setOn(a.getAttribute('href').slice(1))));
 spy();
+document.querySelectorAll('.band:not(.hero) h2, .about p, .firm, .roles>li, .edu, .group, .svc>div, .reach, .contact .cta').forEach(el=>el.classList.add('rv'));
+
+/* CV download: plain link on GitHub Pages; inside the Claude artifact viewer, use its downloads capability */
+if(window.claude&&typeof window.claude.use==='function'){
+ window.claude.use('downloads').then(dl=>{
+  if(!dl)return;
+  document.querySelectorAll('a[href="Jade_Batino_CV.pdf"]').forEach(a=>a.addEventListener('click',async e=>{
+   e.preventDefault();
+   try{const blob=await (await fetch('Jade_Batino_CV.pdf')).blob();await dl.save({filename:'Jade_Batino_CV.pdf',data:blob});}catch(err){console.log('CV download cancelled',err);}
+  }));
+ }).catch(()=>{});
+}
 }
 </script>
 </body>
